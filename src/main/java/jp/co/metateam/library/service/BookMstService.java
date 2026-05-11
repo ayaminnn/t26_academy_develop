@@ -24,9 +24,12 @@ public class BookMstService {
     public BookMstService(BookMstRepository bookMstRepository){
         this.bookMstRepository = bookMstRepository;
     }
+    public boolean existsByIsbn(String isbn) {
+    return bookMstRepository.existsByIsbn(isbn);
+}
     
     public List<BookMstDto> findAvailableWithStockCount() {
-        List<BookMst> books = this.bookMstRepository.findLimitedBook();
+        List<BookMst> books = this.bookMstRepository.findAll();
         List<BookMstDto> bookMstDtoList = new ArrayList<BookMstDto>();
 
         // 書籍の在庫数を取得
@@ -42,8 +45,16 @@ public class BookMstService {
 
         return bookMstDtoList;
     }
-    
-}
+@Transactional
+public void insert(BookMstDto bookMstDto) {
 
+    BookMst book = new BookMst();
+
+    book.setIsbn(bookMstDto.getIsbn());
+    book.setTitle(bookMstDto.getTitle());
+
+    bookMstRepository.save(book);
+}
+}
 
 
