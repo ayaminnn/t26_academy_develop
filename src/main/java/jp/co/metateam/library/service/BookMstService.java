@@ -19,15 +19,16 @@ import jp.co.metateam.library.repository.BookMstRepository;
 public class BookMstService {
 
     private final BookMstRepository bookMstRepository;
-    
+
     @Autowired
-    public BookMstService(BookMstRepository bookMstRepository){
+    public BookMstService(BookMstRepository bookMstRepository) {
         this.bookMstRepository = bookMstRepository;
     }
+
     public boolean existsByIsbn(String isbn) {
-    return bookMstRepository.existsByIsbn(isbn);
-}
-    
+        return bookMstRepository.existsByIsbn(isbn);
+    }
+
     public List<BookMstDto> findAvailableWithStockCount() {
         List<BookMst> books = this.bookMstRepository.findAll();
         List<BookMstDto> bookMstDtoList = new ArrayList<BookMstDto>();
@@ -45,16 +46,15 @@ public class BookMstService {
 
         return bookMstDtoList;
     }
-@Transactional
-public void insert(BookMstDto bookMstDto) {
 
-    BookMst book = new BookMst();
+    @Transactional
+    public void insert(BookMstDto bookMstDto) {
 
-    book.setIsbn(bookMstDto.getIsbn());
-    book.setTitle(bookMstDto.getTitle());
+        BookMst book = new BookMst();
 
-    bookMstRepository.save(book);
+        book.setIsbn(bookMstDto.getIsbn());
+        book.setTitle(bookMstDto.getTitle());
+
+        bookMstRepository.save(book);
+    }
 }
-}
-
-

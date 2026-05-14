@@ -52,21 +52,14 @@ public class BookController {
     }
 
     @PostMapping("/book/add")
-    public String add(@Valid @ModelAttribute BookMstDto bookMstDto, BindingResult result, Model model) {
-        if (result.hasErrors()) {
-            return "book/add";
-        }
+    public String add(@ModelAttribute BookMstDto bookMstDto, Model model) {
 
         if (bookMstService.existsByIsbn(bookMstDto.getIsbn())) {
             model.addAttribute("errISBN", "登録済みのISBNです");
             return "book/add";
         }
 
-        System.out.println("add start");
-
         this.bookMstService.insert(bookMstDto);
-
-        System.out.println("insert end");
 
         return "redirect:/book/index";
     }
